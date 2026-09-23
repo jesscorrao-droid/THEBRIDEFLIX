@@ -160,7 +160,7 @@
 
 
     <!-- =================================================
-         LE DUE CARD
+         LE DUE CARD PRINCIPALI
     ================================================== -->
 
     <div class="cards">
@@ -205,8 +205,6 @@
 
             <div class="wedding-series-overlay">
 
-               
-
                 <h3>
                     LA CERIMONIA
                 </h3>
@@ -221,6 +219,40 @@
 
 
     </div>
+
+
+    <!-- =================================================
+         THE CELEBRATION
+         CARD SEPARATA
+    ================================================== -->
+
+    <div class="celebration-row">
+
+        <div
+            id="celebrationCard"
+            class="card celebration-card"
+        >
+
+            <img
+                src="images/THECELEBRATION.jpg"
+                alt="The Celebration">
+
+            <div class="celebration-overlay">
+
+                <h3>
+                    🍾 THE CELEBRATION
+                </h3>
+
+                <small>
+                    • 1 EPISODIO
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
 
 </section>
 
@@ -305,14 +337,12 @@
 
     <!-- =================================================
          HERO PAGINA LA CERIMONIA
-===================================================== -->
+    ================================================= -->
 
     <div class="wedding-series-hero">
 
 
-        <!-- =================================================
-             BANNER
-        ================================================== -->
+        <!-- BANNER -->
 
         <img
             src="images/BENNERCERIMONIA2.png"
@@ -320,20 +350,17 @@
             alt="Emanuela e Lucia - La Cerimonia">
 
 
-        <!-- =================================================
-             OSCURAMENTO STILE NETFLIX
-        ================================================== -->
+        <!-- OSCURAMENTO STILE NETFLIX -->
 
         <div class="wedding-series-banner-overlay"></div>
 
 
-        <!-- =================================================
-             TESTI
-        ================================================== -->
+        <!-- TESTI -->
 
-        <div class="wedding-series-hero-content"> <div class="series-meta">
-</div>
+        <div class="wedding-series-hero-content">
 
+            <div class="series-meta">
+            </div>
 
         </div>
 
@@ -343,10 +370,9 @@
 
     <!-- =================================================
          EPISODI
-    ================================================== -->
+    ================================================= -->
 
     <div class="episodes-section">
-
 
         <h2>
             EPISODI
@@ -358,9 +384,76 @@
             class="wedding-episodes">
         </div>
 
+    </div>
+
+
+</div>
+
+
+<!-- =====================================================
+     PAGINA SERIE
+     THE CELEBRATION
+===================================================== -->
+
+<div
+    id="celebrationPage"
+    class="wedding-series-page"
+    style="display: none;"
+>
+
+    <div class="wedding-series-top">
+
+        <button
+            id="closeCelebration"
+            class="wedding-back-button"
+        >
+            ← BRIDEFLIX
+        </button>
 
     </div>
 
+    <div class="wedding-series-hero">
+
+        <img
+            src="images/THECELEBRATION.jpg"
+            class="wedding-series-banner"
+            alt="Emanuela e Lucia - The Celebration">
+
+        <div class="wedding-series-banner-overlay"></div>
+
+        <div class="wedding-series-hero-content">
+
+            <h1>
+                🍾 THE CELEBRATION
+            </h1>
+
+            <p>
+                Aperitivo, brindisi, festa e tutti i momenti
+                dopo la cerimonia.
+            </p>
+
+            <div class="series-meta">
+                <span>2026</span>
+                <span>•</span>
+                <span>1 EPISODIO</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="episodes-section">
+
+        <h2>
+            EPISODI
+        </h2>
+
+        <div
+            id="celebrationEpisodes"
+            class="wedding-episodes"
+        ></div>
+
+    </div>
 
 </div>
 
@@ -556,6 +649,199 @@
 
 <script src="script.js"></script>
 
+
+
+
+<!-- =====================================================
+     THE CELEBRATION - GESTIONE PAGINA ED EPISODI
+===================================================== -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const celebrationCard =
+        document.getElementById("celebrationCard");
+
+    const celebrationPage =
+        document.getElementById("celebrationPage");
+
+    const closeCelebration =
+        document.getElementById("closeCelebration");
+
+    const celebrationEpisodes =
+        document.getElementById("celebrationEpisodes");
+
+    const videoModal =
+        document.getElementById("videoModal");
+
+    const trailerVideo =
+        document.getElementById("trailerVideo");
+
+
+    const celebrationVideos = [
+
+        {
+            title: "L'APERITIVO",
+
+            description:
+                "Il primo brindisi dopo la cerimonia.",
+
+            image:
+                "images/THECELEBRATION.jpg",
+
+            youtube:
+                "https://www.youtube.com/embed/nj9qBjL6MMs?autoplay=1&rel=0&playsinline=1"
+        }
+
+    ];
+
+
+    function createCelebrationEpisodes() {
+
+        if (!celebrationEpisodes) return;
+
+        celebrationEpisodes.innerHTML = "";
+
+        celebrationVideos.forEach(function (video, index) {
+
+            const episode =
+                document.createElement("div");
+
+            episode.className =
+                "wedding-episode";
+
+            episode.innerHTML = `
+
+                <div class="wedding-episode-number">
+                    ${String(index + 1).padStart(2, "0")}
+                </div>
+
+                <img
+                    src="${video.image}"
+                    alt="${video.title}"
+                >
+
+                <div class="wedding-episode-info">
+
+                    <h3>
+                        ${video.title}
+                    </h3>
+
+                    <p>
+                        ${video.description}
+                    </p>
+
+                </div>
+            `;
+
+            episode.addEventListener(
+                "click",
+                function () {
+
+                    if (!videoModal || !trailerVideo) {
+                        return;
+                    }
+
+                    trailerVideo.src =
+                        video.youtube;
+
+                    videoModal.style.display =
+                        "flex";
+                }
+            );
+
+            celebrationEpisodes.appendChild(
+                episode
+            );
+
+        });
+
+    }
+
+
+    if (celebrationCard && celebrationPage) {
+
+        celebrationCard.addEventListener(
+            "click",
+            function () {
+
+                createCelebrationEpisodes();
+
+                celebrationPage.classList.add(
+                    "active"
+                );
+
+                celebrationPage.style.display =
+                    "block";
+
+                document.body.style.overflow =
+                    "hidden";
+
+                celebrationPage.scrollTop =
+                    0;
+
+            }
+        );
+
+    }
+
+
+    if (closeCelebration && celebrationPage) {
+
+        closeCelebration.addEventListener(
+            "click",
+            function () {
+
+                celebrationPage.classList.remove(
+                    "active"
+                );
+
+                celebrationPage.style.display =
+                    "none";
+
+                document.body.style.overflow =
+                    "auto";
+
+                window.scrollTo(
+                    0,
+                    0
+                );
+
+            }
+        );
+
+    }
+
+
+    document.addEventListener(
+        "keydown",
+        function (e) {
+
+            if (
+                e.key === "Escape" &&
+                celebrationPage &&
+                celebrationPage.classList.contains(
+                    "active"
+                )
+            ) {
+
+                celebrationPage.classList.remove(
+                    "active"
+                );
+
+                celebrationPage.style.display =
+                    "none";
+
+                document.body.style.overflow =
+                    "auto";
+
+            }
+
+        }
+    );
+
+});
+</script>
 
 </body>
 

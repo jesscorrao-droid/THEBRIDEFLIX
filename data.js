@@ -138,6 +138,18 @@ const videos = [
     },
 
 
+/* ===============================
+   THE CELEBRATION
+================================ */
+
+{
+    category: "celebration",
+    title: "EPISODIO 1-L'APERITIVO",
+    description: "Il primo brindisi dopo la cerimonia.",
+    image: "images/THECELEBRATION.jpg",
+    youtube: "https://www.youtube.com/embed/nj9qBjL6MMs"
+},
+
     /* ===============================
        CONTENUTI SPECIALI
     ================================ */
