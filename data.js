@@ -150,6 +150,14 @@ const videos = [
     youtube: "https://www.youtube.com/embed/nj9qBjL6MMs"
 },
 
+{
+    category: "celebration",
+    title: "LA CENA",
+    description: "Le spose fanno il loro ingresso nel luogo della cena, pronte a dispensare saluti, sorrisi e i primi favori ai tavoli. Tra abbracci, brindisi e convenevoli, il caldo si fa sentire sempre di più. Ma la serata è appena iniziata e nessuno ha ancora capito come sopravvivere fino al dessert! 🥵😂",
+    image: "images/CENA.png",
+    youtube: "https://www.youtube.com/embed/-2P9_KEYyDI"
+},
+
     /* ===============================
        CONTENUTI SPECIALI
     ================================ */
