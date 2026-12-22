@@ -158,6 +158,14 @@ const videos = [
     youtube: "https://www.youtube.com/embed/-2P9_KEYyDI"
 },
 
+{
+    category: "celebration",
+    title: "LA DEDICA DI ALBERTO",
+    description: "Una sorpresa speciale, una voce, una canzone e tante emozioni. Alberto dedica alle spose una dolcissima serenata, regalando loro un momento indimenticabile, fatto di musica, affetto e parole che arrivano dritte al cuore. ❤️",
+    image: "images/alberto.png",
+    youtube: "https://www.youtube.com/embed/kF4M5-toVQ8"
+},
+
     /* ===============================
        CONTENUTI SPECIALI
     ================================ */
