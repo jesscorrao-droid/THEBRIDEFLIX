@@ -166,6 +166,14 @@ const videos = [
     youtube: "https://www.youtube.com/embed/kF4M5-toVQ8"
 },
 
+{
+    category: "celebration",
+    title: "BATTLE",
+    description: "Una nuova sfida entra in scena. Che la battaglia abbia inizio! 😂",
+    image: "images/battle.jpeg",
+    youtube: "https://www.youtube.com/embed/X4b63_4Jug0"
+},
+
     /* ===============================
        CONTENUTI SPECIALI
     ================================ */
